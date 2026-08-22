@@ -1,0 +1,49 @@
+# Pre-commit configuration for SkillGraph
+# See https://pre-commit.com for more information
+
+repos:
+  # Python code quality (ruff)
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.16.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+        exclude: ^node_modules/|^dist/|^build/|^\.next/|^\.venv/
+      - id: ruff-format
+        exclude: ^node_modules/|^dist/|^build/|^\.next/|^\.venv/
+
+  # JavaScript/TypeScript code quality (eslint + prettier)
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v10.9.0
+    hooks:
+      - id: eslint
+        name: ESLint
+        entry: npx eslint
+        language: node
+        files: \.(js|ts|tsx|jsx)$
+        types: [file]
+        exclude: ^node_modules/|^dist/|^build/|^\.next/|^\.venv/
+        args: [--fix, --ext=.js, .ts, .tsx, .jsx]
+        pass_filenames: true
+
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        name: Prettier
+        entry: npx prettier --write
+        language: node
+        files: \.(js|ts|tsx|jsx|json|css|scss|md|yaml|yml)$
+        types: [file]
+        exclude: ^node_modules/|^dist/|^build/|^\.next/|^\.venv/
+        args: [--config=.prettierrc]
+
+  # General file hooks
+  - repo: local
+    hooks:
+      - id: trailing-whitespace
+        name: Trim trailing whitespace
+        entry: sed -i 's/[[:space:]]*$//'
+        language: system
+        files: \.(py|js|ts|tsx|jsx|json|yaml|yml|md|txt)$
+        exclude: ^node_modules/|^dist/|^build/|^\.next/|^\.venv/
